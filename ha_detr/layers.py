@@ -1,13 +1,8 @@
-# Ultralytics YOLO, AGPL-3.0 license.
-# HA-DETR inference extraction, modified 2026-12-01.
-
 from collections import OrderedDict
 
 import torch
 import torch.nn as nn
 
-
-# Source: ultralytics/nn/modules/conv.py
 
 def autopad(k, p=None, d=1):
     if d > 1:
@@ -240,9 +235,6 @@ class Blocks(nn.Module):
             x = block(x)
         return x
 
-
-# Source: ultralytics/nn/extra_modules/block.py
-
 class Partial_conv3(nn.Module):
     def __init__(self, dim, n_div=4, forward='split_cat'):
         super().__init__()
@@ -352,7 +344,7 @@ class Partial_conv3_Rep(Partial_conv3):
         )
 
 
-class Faster_Block_Rep(Faster_Block):
+class HAREConv(Faster_Block):
     def __init__(
         self,
         inc,
@@ -386,11 +378,8 @@ class HAREBlock(BasicBlock):
         super().__init__(
             ch_in, ch_out, stride, shortcut, act, variant
         )
-        self.branch2b = Faster_Block_Rep(ch_out, ch_out)
+        self.branch2b = HAREConv(ch_out, ch_out)
 
-
-# Source: ultralytics/nn/extra_modules/CTrans.py
-# Original CTrans.py author: Haonan Wang.
 
 class GetIndexOutput(nn.Module):
     def __init__(self, index):
