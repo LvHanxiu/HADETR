@@ -434,7 +434,7 @@ class PolaLinearAttention(nn.Module):
         return self.proj_drop(x)
 
 
-class TransformerEncoderLayer_Pola_SEFN_Mona(nn.Module):
+class HMDFET(nn.Module):
     def __init__(
         self,
         c1,
