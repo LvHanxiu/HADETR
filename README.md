@@ -1,3 +1,7 @@
 # HA-DETR
 The dataset of HA-DETR about human artifact(HBGD)
 https://drive.google.com/file/d/15-3U3V6P-OhjYUUUaVYRWE5IyuzGhbVo/view?usp=sharing
+
+
+The weights of the model on the HBGD dataset can be obtained through the following link:
+https://drive.google.com/file/d/1PMX8jjGKPOMhDtk-RGiTCLSD0g1dIqdZ/view?usp=drive_link
