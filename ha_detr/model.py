@@ -1,7 +1,7 @@
 from torch import nn
 
 from .layers import (
-    BasicBlock_Faster_Block_Rep,
+    HAREBlock,
     Blocks,
     Concat,
     Conv,
